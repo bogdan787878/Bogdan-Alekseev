@@ -187,7 +187,7 @@ img, video { display: block; max-width: 100%; }
   .duo.duo-natural .tile:first-child { flex: none; width: calc(579px * var(--ar) * 0.94); }
   .duo.duo-natural .tile:last-child { flex: 1 1 0; }
 }
-.tile.tile-inset { padding: 2.5%; }
+.tile.tile-inset { padding: 1.5%; }
 .tile.tile-inset img { object-fit: contain; }
 
 /* Coral: ряд без фиксированной высоты — пропорции картинок */
