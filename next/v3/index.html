@@ -37,11 +37,11 @@
           </ul>
         </div>
         <div class="stage reveal">
-          <span class="stage-cap">Верх воронки: от главной до чек-аута</span>
+          <span class="stage-cap">Главная и карточка товара</span>
           <div class="iphone-wrap">
             <div class="iphone">
               <div class="screen">
-                <video muted loop playsinline preload="none" poster="/images/coral-friend-funnel-poster.webp" data-src="/images/coral-friend-funnel.webm" aria-label="Проход по прототипу: главная, карточка товара, корзина, чек-аут"></video>
+                <video muted loop playsinline preload="none" poster="/images/coral-friend-funnel-poster.webp" data-src="/images/coral-friend-funnel.webm" data-mp4="/images/coral-friend-funnel.mp4" aria-label="Проход по прототипу: главная и карточка товара"></video>
                 <i class="island"></i>
                 <i class="glare"></i>
               </div>
@@ -62,7 +62,7 @@
           <div class="iphone-wrap">
             <div class="iphone">
               <div class="screen">
-                <video muted loop playsinline preload="none" poster="/images/coral-friend-checkout-poster.webp" data-src="/images/coral-friend-checkout.webm" aria-label="Чек-аут: адрес с подсказкой, контакты, доставка, оплата"></video>
+                <video muted loop playsinline preload="none" poster="/images/coral-friend-checkout-poster.webp" data-src="/images/coral-friend-checkout.webm" data-mp4="/images/coral-friend-checkout.mp4" aria-label="Чек-аут: адрес с подсказкой, контакты, доставка, оплата"></video>
                 <i class="island"></i>
                 <i class="glare"></i>
               </div>
@@ -88,7 +88,7 @@
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!('IntersectionObserver' in window)) {
         document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
-        document.querySelectorAll('video[data-src]').forEach(function (v) { v.src = v.dataset.src; v.play && v.play(); });
+        document.querySelectorAll('video[data-src]').forEach(function (v) { v.src = v.dataset.mp4 || v.dataset.src; v.play && v.play(); });
         return;
       }
       var rev = new IntersectionObserver(function (es) {
@@ -96,7 +96,8 @@
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(function (e) { rev.observe(e); });
 
-      function src(v) { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'metadata'; v.load(); } }
+      var useMp4 = !document.createElement('video').canPlayType('video/webm; codecs="vp9"') || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      function src(v) { if (!v.getAttribute('src')) { v.src = (useMp4 && v.dataset.mp4) ? v.dataset.mp4 : v.dataset.src; v.preload = 'metadata'; v.load(); } }
       var load = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { src(e.target); load.unobserve(e.target); } });
       }, { rootMargin: '900px 0px' });
