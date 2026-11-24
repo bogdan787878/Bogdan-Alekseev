@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bogdan Alekseev — Design Director</title>
+  <meta name="description" content="Design Director. Building Product and Branding Design Function.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23111214'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/next/v3/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Bogdan Alekseev<br>Design Director</h1>
+    <p class="sub">Building Product and Branding Design Function</p>
+    <a class="pill" href="https://t.me/al_bogdan" target="_blank" rel="noopener">Написать в Telegram</a>
+  </header>
+
+  <main>
+    <section class="case" id="coral" aria-label="Coral Club">
+      <!-- 1. Верх воронки: прототип «Друга клуба» от главной до чек-аута -->
+      <div class="grid">
+        <div class="copy reveal">
+          <h2>Coral Club Global, wellness e-comm</h2>
+          <p class="lead">Building Product and Branding Design Function</p>
+          <ul class="tags">
+            <li>Team Lead UX/UI</li>
+            <li>2026</li>
+            <li>e-commerce</li>
+            <li>wellness</li>
+            <li>mobile</li>
+          </ul>
+        </div>
+        <div class="stage reveal">
+          <span class="stage-cap">Верх воронки: от главной до чек-аута</span>
+          <div class="iphone-wrap">
+            <div class="iphone">
+              <div class="screen">
+                <video muted loop playsinline preload="none" poster="/images/coral-friend-funnel-poster.webp" data-src="/images/coral-friend-funnel.webm" aria-label="Проход по прототипу: главная, карточка товара, корзина, чек-аут"></video>
+                <i class="island"></i>
+                <i class="glare"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Шоурил дизайн-системы (пока заглушка) -->
+      <div class="grid grid--full">
+        <div class="stage stage--wide soon reveal">Шоурил дизайн-системы — следующий шаг</div>
+      </div>
+
+      <!-- 3. Новый чек-аут -->
+      <div class="grid">
+        <div class="stage reveal">
+          <span class="stage-cap">Новый чек-аут</span>
+          <div class="iphone-wrap">
+            <div class="iphone">
+              <div class="screen">
+                <video muted loop playsinline preload="none" poster="/images/coral-friend-checkout-poster.webp" data-src="/images/coral-friend-checkout.webm" aria-label="Чек-аут: адрес с подсказкой, контакты, доставка, оплата"></video>
+                <i class="island"></i>
+                <i class="glare"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="copy copy--stat reveal">
+          <h2>Новый чек-аут на 30% эффективнее</h2>
+          <p class="lead">Собрал оформление заказа на одном экране: адрес с автоподсказкой, доставка и оплата.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://t.me/al_bogdan" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://www.linkedin.com/in/bogdan-al/" target="_blank" rel="noopener">LinkedIn</a>
+    <span>© 2026 Bogdan Alekseev</span>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+        document.querySelectorAll('video[data-src]').forEach(function (v) { v.src = v.dataset.src; v.play && v.play(); });
+        return;
+      }
+      var rev = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function (e) { rev.observe(e); });
+
+      function src(v) { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'metadata'; v.load(); } }
+      var load = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { src(e.target); load.unobserve(e.target); } });
+      }, { rootMargin: '900px 0px' });
+      var play = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting && !reduce) { src(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('video[data-src]').forEach(function (v) { load.observe(v); play.observe(v); });
+    })();
+  </script>
+</body>
+</html>

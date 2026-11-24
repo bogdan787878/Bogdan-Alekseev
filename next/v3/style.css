@@ -1,0 +1,143 @@
+/* ============================================================
+   Портфолио v3 (тест): серая сетка блоков, мини-шоурилы в iPhone.
+   Самодостаточный файл, от styles/uikit.css не зависит.
+   ============================================================ */
+
+:root {
+  --bg: #f3f4f6;
+  --block: #e7e8eb;
+  --text: #111214;
+  --text-2: #6b6e75;
+  --pill: #ffffff;
+  --hairline: rgba(0, 0, 0, 0.07);
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --gap: 10px;
+  --pad: clamp(10px, 1.4vw, 20px);
+  --radius: 20px;
+  --max: 1600px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0f11;
+    --block: #1a1b1e;
+    --text: #f2f3f5;
+    --text-2: #8b8e95;
+    --pill: #1f2023;
+    --hairline: rgba(255, 255, 255, 0.08);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 16px; line-height: 1.5; letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+
+/* ── Hero ── */
+.hero {
+  min-height: min(92svh, 760px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 120px var(--pad) 72px;
+}
+.hero h1 {
+  font-size: clamp(44px, 8.2vw, 124px); line-height: 0.98; font-weight: 600; letter-spacing: -0.055em;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 52%, var(--bg)) 0%, var(--text) 85%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-wrap: balance; padding-bottom: 0.12em;
+}
+.hero .sub { margin-block-start: 28px; font-size: clamp(14px, 1.2vw, 17px); }
+.pill {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 26px; margin-block-start: 36px;
+  border-radius: 999px; background: var(--pill); font-size: 14px; font-weight: 500;
+  box-shadow: 0 0 0 1px var(--hairline), 0 6px 20px -10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+.pill:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hairline), 0 12px 28px -12px rgba(0, 0, 0, 0.28); }
+
+/* ── Кейс-сетка ── */
+.case { max-width: var(--max); margin-inline: auto; padding: 0 var(--pad); margin-block-end: clamp(80px, 12vw, 160px); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.grid + .grid { margin-block-start: var(--gap); }
+.grid--full { grid-template-columns: 1fr; }
+
+.copy { padding: clamp(18px, 2.6vw, 40px); align-self: start; }
+.copy h2 { font-size: clamp(30px, 3.5vw, 54px); line-height: 1.03; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
+.copy .lead { margin-block-start: 18px; font-size: 15px; max-width: 46ch; }
+.copy .lead + .lead { margin-block-start: 10px; color: var(--text-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; padding: 0; list-style: none; }
+.tags li { padding: 5px 12px; border-radius: 999px; background: var(--pill); font-size: 12px; font-weight: 500; box-shadow: 0 0 0 1px var(--hairline); }
+.copy--stat { align-self: center; text-align: center; padding-block: 64px; }
+.copy--stat h2 { font-size: clamp(34px, 4.2vw, 68px); margin-inline: auto; max-width: 14ch; }
+.copy--stat .lead { margin-inline: auto; }
+
+/* ── Сцена с телефоном ── */
+.stage {
+  position: relative; background: var(--block); border-radius: var(--radius);
+  display: grid; place-items: center; overflow: hidden;
+  aspect-ratio: 1 / 0.96; padding: clamp(18px, 2.6vw, 38px) 0;
+}
+.stage--wide { aspect-ratio: 16 / 7.4; }
+.stage-cap {
+  position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(16px, 2vw, 26px);
+  font-size: 12px; font-weight: 500; color: var(--text-2);
+}
+.stage.soon { color: var(--text-2); font-size: 14px; }
+
+/* ── iPhone ── ширина = контейнер, всё в cqw, чтобы рамка масштабировалась пропорционально */
+.iphone-wrap { height: 100%; aspect-ratio: 100 / 210.8; container-type: inline-size; position: relative; }
+.iphone {
+  position: relative; width: 100%; height: 100%;
+  padding: 2.4cqw; border-radius: 14.4cqw;
+  background: linear-gradient(150deg, #34353a 0%, #121214 40%, #26272b 100%);
+  box-shadow:
+    0 0 0 0.45cqw #55575e inset,
+    0 0 0 0.9cqw #0b0b0c inset,
+    0 7cqw 12cqw -4cqw rgba(0, 0, 0, 0.42),
+    0 3cqw 6cqw -3cqw rgba(0, 0, 0, 0.3);
+}
+/* боковые кнопки */
+.iphone::before, .iphone::after { content: ""; position: absolute; width: 0.9cqw; background: #2c2d31; border-radius: 0.6cqw; }
+.iphone::before { left: -0.7cqw; top: 22cqw; height: 6cqw; box-shadow: 0 10cqw 0 #2c2d31, 0 18.5cqw 0 #2c2d31; }
+.iphone::after { right: -0.7cqw; top: 31cqw; height: 15cqw; }
+.screen {
+  position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff;
+  border-radius: 12cqw;
+}
+.screen video, .screen img { width: 100%; height: 100%; object-fit: cover; }
+.island {
+  position: absolute; z-index: 3; left: 50%; top: 2.6cqw; transform: translateX(-50%);
+  width: 27cqw; height: 7.8cqw; border-radius: 4cqw; background: #000;
+}
+.glare {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 32%);
+}
+
+/* ── Появление ── */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .stage.reveal .iphone-wrap { transform: translateY(46px) scale(0.97); transition: transform 1.2s var(--ease); }
+.js .stage.reveal.in .iphone-wrap { transform: none; }
+
+/* ── Футер ── */
+.foot { max-width: var(--max); margin-inline: auto; padding: 40px var(--pad) 56px; color: var(--text-2); font-size: 14px; display: flex; gap: 8px 28px; flex-wrap: wrap; }
+.foot a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.25em; }
+
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; }
+  .stage { aspect-ratio: 1 / 1.12; }
+  .stage--wide { aspect-ratio: 4 / 3; }
+  .copy--stat { order: -1; padding-block: 36px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .stage.reveal .iphone-wrap { opacity: 1; transform: none; transition: none; }
+}
