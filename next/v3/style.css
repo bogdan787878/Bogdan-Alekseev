@@ -3,6 +3,10 @@
    Самодостаточный файл, от styles/uikit.css не зависит.
    ============================================================ */
 
+@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+
 :root {
   --bg: #f3f4f6;
   --block: #e7e8eb;
@@ -10,7 +14,7 @@
   --text-2: #6b6e75;
   --pill: #ffffff;
   --hairline: rgba(0, 0, 0, 0.07);
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font: "Suisse Intl", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --gap: 4px;
   --pad: clamp(10px, 1.4vw, 20px);
   --radius: 0;
@@ -22,7 +26,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font-family: var(--font); font-size: 16px; line-height: 1.5; letter-spacing: -0.011em;
+  font-family: var(--font); font-size: 16px; line-height: 20px; letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p { margin: 0; }
@@ -37,12 +41,12 @@ img, video { display: block; max-width: 100%; }
   text-align: center; padding: 120px var(--pad) 72px;
 }
 .hero h1 {
-  font-size: clamp(44px, 8.2vw, 124px); line-height: 0.98; font-weight: 600; letter-spacing: -0.055em;
+  font-size: 80px; line-height: 80px; font-weight: 500; letter-spacing: -0.04em;
   background: linear-gradient(180deg, color-mix(in srgb, var(--text) 52%, var(--bg)) 0%, var(--text) 85%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   text-wrap: balance; padding-bottom: 0.12em;
 }
-.hero .sub { margin-block-start: 28px; font-size: clamp(14px, 1.2vw, 17px); }
+.hero .sub { margin-block-start: 28px; font-size: 16px; line-height: 20px; }
 .pill {
   display: inline-flex; align-items: center; height: 46px; padding: 0 26px; margin-block-start: 36px;
   border-radius: 999px; background: var(--pill); font-size: 14px; font-weight: 500;
@@ -54,20 +58,21 @@ img, video { display: block; max-width: 100%; }
 /* ── Кейс-сетка: серые прямоугольники без скруглений, текст внутри ── */
 .case { max-width: var(--max); margin-inline: auto; padding: 0 var(--pad); margin-block-end: clamp(80px, 12vw, 160px); }
 .panel {
-  position: relative; background: var(--block); aspect-ratio: 2.12 / 1;
+  position: relative; background: var(--block); height: 680px;
   display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
 }
 .panel + .duo, .duo + .panel { margin-block-start: var(--gap); }
 .copy { padding: clamp(18px, 3.4vw, 52px); align-self: start; }
-.copy h2 { font-size: clamp(22px, 2.9vw, 46px); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 14ch; }
-.copy .lead { margin-block-start: 14px; font-size: clamp(11px, 0.95vw, 15px); max-width: 46ch; }
+.copy h2 { font-size: 40px; line-height: 40px; font-weight: 500; letter-spacing: -0.04em; text-wrap: balance; max-width: 15ch; }
+.copy .lead { margin-block-start: 14px; font-size: 16px; line-height: 20px; max-width: 46ch; }
 .phone-slot { display: grid; place-items: center; padding: clamp(12px, 1.6vw, 24px) 0; min-height: 0; grid-column: 1 / -1; grid-row: 1; }
 .panel > .copy { grid-column: 1; grid-row: 1; position: relative; z-index: 2; }
 .phone-slot .iphone-wrap { height: 100%; max-height: 100%; }
 
 /* ── Ряд: видео + картинка одной высоты (flex-grow = пропорция кадра) ── */
 .duo { display: flex; gap: var(--gap); margin-block-start: var(--gap); }
-.tile { flex: var(--ar) 1 0%; aspect-ratio: var(--ar); min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
+.duo { height: 680px; }
+.tile { flex: var(--ar) 1 0%; height: 100%; min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
 .tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── iPhone ── ширина = контейнер, всё в cqw, чтобы рамка масштабировалась пропорционально */
@@ -111,7 +116,11 @@ img, video { display: block; max-width: 100%; }
 .foot a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.25em; }
 
 @media (max-width: 820px) {
-  .panel { aspect-ratio: auto; grid-template-columns: 1fr; }
+  .panel { height: auto; grid-template-columns: 1fr; }
+  .duo { height: auto; }
+  .tile { height: auto; aspect-ratio: var(--ar); }
+  .hero h1 { font-size: clamp(44px, 11vw, 64px); line-height: 1; }
+  .copy h2 { font-size: 32px; line-height: 32px; }
   .panel > .copy { grid-row: auto; }
   .phone-slot { grid-row: auto; height: min(78svh, 560px); padding: 0 0 clamp(18px, 4vw, 28px); }
 }
@@ -127,7 +136,7 @@ img, video { display: block; max-width: 100%; }
 /* ── MacBook фронтально (панель ВТБ): экран 16:10 ── */
 .panel-iso { display: block; }
 .panel-iso .copy { position: relative; z-index: 3; }
-.panel-iso .copy h2 { max-width: 16ch; }
+.panel-iso .copy h2 { max-width: 20ch; }
 .iso { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; }
 .iso-scene { position: absolute; inset: 0; }
 .laptop { position: absolute; right: 4.5%; top: 50%; width: 56cqw; transform: translateY(-50%); filter: drop-shadow(0 2.4cqw 3cqw rgba(0, 0, 0, 0.18)); }
