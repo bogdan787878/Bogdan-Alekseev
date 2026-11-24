@@ -11,22 +11,11 @@
   --pill: #ffffff;
   --hairline: rgba(0, 0, 0, 0.07);
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --gap: 10px;
+  --gap: 4px;
   --pad: clamp(10px, 1.4vw, 20px);
-  --radius: 20px;
+  --radius: 0;
   --max: 1600px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e0f11;
-    --block: #1a1b1e;
-    --text: #f2f3f5;
-    --text-2: #8b8e95;
-    --pill: #1f2023;
-    --hairline: rgba(255, 255, 255, 0.08);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -62,39 +51,23 @@ img, video { display: block; max-width: 100%; }
 }
 .pill:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hairline), 0 12px 28px -12px rgba(0, 0, 0, 0.28); }
 
-/* ── Кейс-сетка ── */
+/* ── Кейс-сетка: серые прямоугольники без скруглений, текст внутри ── */
 .case { max-width: var(--max); margin-inline: auto; padding: 0 var(--pad); margin-block-end: clamp(80px, 12vw, 160px); }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.grid + .grid { margin-block-start: var(--gap); }
-.grid--full { grid-template-columns: 1fr; }
-
-.copy { padding: clamp(18px, 2.6vw, 40px); align-self: start; }
-.copy h2 { font-size: clamp(30px, 3.5vw, 54px); line-height: 1.03; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
-.copy .lead { margin-block-start: 18px; font-size: 15px; max-width: 46ch; }
-.copy .lead + .lead { margin-block-start: 10px; color: var(--text-2); }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; padding: 0; list-style: none; }
-.tags li { padding: 5px 12px; border-radius: 999px; background: var(--pill); font-size: 12px; font-weight: 500; box-shadow: 0 0 0 1px var(--hairline); }
-.copy--stat { align-self: center; text-align: center; padding-block: 64px; }
-.copy--stat h2 { font-size: clamp(34px, 4.2vw, 68px); margin-inline: auto; max-width: 14ch; }
-.copy--stat .lead { margin-inline: auto; }
+.panel {
+  position: relative; background: var(--block); aspect-ratio: 2.12 / 1;
+  display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+}
+.panel + .duo, .duo + .panel { margin-block-start: var(--gap); }
+.copy { padding: clamp(18px, 3.4vw, 52px); align-self: start; }
+.copy h2 { font-size: clamp(22px, 2.9vw, 46px); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 14ch; }
+.copy .lead { margin-block-start: 14px; font-size: clamp(11px, 0.95vw, 15px); max-width: 46ch; }
+.phone-slot { display: grid; place-items: center; padding: clamp(12px, 1.6vw, 24px) 0; min-height: 0; }
+.phone-slot .iphone-wrap { height: 100%; max-height: 100%; }
 
 /* ── Ряд: видео + картинка одной высоты (flex-grow = пропорция кадра) ── */
 .duo { display: flex; gap: var(--gap); margin-block-start: var(--gap); }
 .tile { flex: var(--ar) 1 0%; aspect-ratio: var(--ar); min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
 .tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
-
-/* ── Сцена с телефоном ── */
-.stage {
-  position: relative; background: var(--block); border-radius: var(--radius);
-  display: grid; place-items: center; overflow: hidden;
-  aspect-ratio: 1 / 0.96; padding: clamp(18px, 2.6vw, 38px) 0;
-}
-.stage--wide { aspect-ratio: 16 / 7.4; }
-.stage-cap {
-  position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(16px, 2vw, 26px);
-  font-size: 12px; font-weight: 500; color: var(--text-2);
-}
-.stage.soon { color: var(--text-2); font-size: 14px; }
 
 /* ── iPhone ── ширина = контейнер, всё в cqw, чтобы рамка масштабировалась пропорционально */
 .iphone-wrap { height: 100%; aspect-ratio: 100 / 210.8; container-type: inline-size; position: relative; }
@@ -129,18 +102,16 @@ img, video { display: block; max-width: 100%; }
 /* ── Появление ── */
 .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
-.js .stage.reveal .iphone-wrap { transform: translateY(46px) scale(0.97); transition: transform 1.2s var(--ease); }
-.js .stage.reveal.in .iphone-wrap { transform: none; }
+.js .panel.reveal .iphone-wrap { transform: translateY(46px) scale(0.97); transition: transform 1.2s var(--ease); }
+.js .panel.reveal.in .iphone-wrap { transform: none; }
 
 /* ── Футер ── */
 .foot { max-width: var(--max); margin-inline: auto; padding: 40px var(--pad) 56px; color: var(--text-2); font-size: 14px; display: flex; gap: 8px 28px; flex-wrap: wrap; }
 .foot a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.25em; }
 
 @media (max-width: 820px) {
-  .grid { grid-template-columns: 1fr; }
-  .stage { aspect-ratio: 1 / 1.12; }
-  .stage--wide { aspect-ratio: 4 / 3; }
-  .copy--stat { order: -1; padding-block: 36px 20px; }
+  .panel { aspect-ratio: auto; grid-template-columns: 1fr; }
+  .phone-slot { height: min(78svh, 560px); padding: 0 0 clamp(18px, 4vw, 28px); }
 }
 @media (max-width: 600px) {
   .duo { flex-direction: column; }
@@ -148,5 +119,5 @@ img, video { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal, .js .stage.reveal .iphone-wrap { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .panel.reveal .iphone-wrap { opacity: 1; transform: none; transition: none; }
 }
