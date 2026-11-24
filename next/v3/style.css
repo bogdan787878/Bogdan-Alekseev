@@ -140,9 +140,11 @@ img, video { display: block; max-width: 100%; }
   .grid { grid-template-columns: 1fr; }
   .stage { aspect-ratio: 1 / 1.12; }
   .stage--wide { aspect-ratio: 4 / 3; }
+  .copy--stat { order: -1; padding-block: 36px 20px; }
+}
+@media (max-width: 600px) {
   .duo { flex-direction: column; }
   .tile { flex: none; width: 100%; }
-  .copy--stat { order: -1; padding-block: 36px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
