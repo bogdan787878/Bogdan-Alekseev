@@ -193,3 +193,13 @@ img, video { display: block; max-width: 100%; }
 /* Coral: ряд без фиксированной высоты — пропорции картинок */
 .duo.duo-free { height: auto; }
 .duo.duo-free .tile { height: auto; aspect-ratio: var(--ar); }
+
+/* ── ВТБ: пять экранов приложения лесенкой (вниз за край фрейма) ── */
+.duo + .shots { margin-block-start: var(--gap); }
+.shots { container-type: inline-size; position: relative; background: var(--block); height: 660px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
+.shots img { --u: min(1cqw, 14px); flex: none; width: calc(17.5 * var(--u)); height: auto; margin-inline: calc(0.39 * var(--u)); margin-top: calc(1.2 * var(--u) + var(--i) * 4.41 * var(--u)); }
+@media (max-width: 820px) {
+  .shots { height: 560px; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; padding-inline: 16px; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img { --u: 14px; scroll-snap-align: center; }
+}
