@@ -182,8 +182,10 @@ img, video { display: block; max-width: 100%; }
   .exp { grid-template-columns: 1fr; gap: 28px; }
 }
 
-/* ряд без фиксированных 680: натуральные пропорции, равная высота */
-.duo.duo-natural { height: auto; }
-.duo.duo-natural .tile { height: auto; aspect-ratio: var(--ar); }
+/* ВТБ: ряд 680px — карточка в натуральную ширину, промо занимает остальное (cover) */
+@media (min-width: 821px) {
+  .duo.duo-natural .tile:first-child { flex: none; width: calc(680px * var(--ar)); }
+  .duo.duo-natural .tile:last-child { flex: 1 1 0; }
+}
 .tile.tile-inset { padding: 3.4%; }
 .tile.tile-inset img { object-fit: contain; }
