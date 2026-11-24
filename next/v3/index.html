@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/next/v3/style.css?v=2026112509">
+  <link rel="stylesheet" href="/next/v3/style.css?v=2026112512">
 </head>
 <body>
+  <div class="lang" role="group" aria-label="Language" data-active="en">
+    <i class="lang-thumb"></i>
+    <button type="button" data-lang="en" aria-pressed="true">En</button>
+    <button type="button" data-lang="ru" aria-pressed="false">Ru</button>
+  </div>
+
   <header class="hero">
-    <h1>Bogdan Alekseev<br>Design Director</h1>
-    <p class="sub">Building Product and Branding Design Function</p>
-    <a class="pill" href="https://t.me/al_bogdan" target="_blank" rel="noopener">Написать в Telegram</a>
+    <h1 data-i18n="h1">Bogdan Alekseev<br>Design Director</h1>
+    <p class="sub" data-i18n="tagline">Building Product and Branding Design Function</p>
+    <a class="pill" href="https://t.me/al_bogdan" target="_blank" rel="noopener" data-i18n="cta">Message on Telegram</a>
   </header>
 
   <main>
@@ -27,7 +33,7 @@
       <div class="panel reveal">
         <div class="copy">
           <h2>Coral Club Global, wellness e-comm</h2>
-          <p class="lead">Managing 10+ design, communication and cx function</p>
+          <p class="lead" data-i18n="descShort">Managing 10+ design, communication and cx function</p>
         </div>
         <div class="phone-slot">
           <div class="iphone-wrap">
@@ -55,8 +61,8 @@
       <!-- 3. Новый чек-аут -->
       <div class="panel reveal">
         <div class="copy">
-          <h2>Новый чек-аут на 30% эффективнее</h2>
-          <p class="lead">Собрал оформление заказа на одном экране: адрес с автоподсказкой, доставка и оплата.</p>
+          <h2 data-i18n="coHead">New checkout is 30% more effective</h2>
+          <p class="lead" data-i18n="coLead">Built the order flow on one screen: address autocomplete, delivery and payment.</p>
         </div>
         <div class="phone-slot">
           <div class="iphone-wrap">
@@ -72,27 +78,27 @@
       </div>
     </section>
     <section class="exp" id="experience" aria-label="Experience">
-      <h2 class="exp-label">Experience</h2>
+      <h2 class="exp-label" data-i18n="expLabel">Experience</h2>
       <ol class="exp-list">
         <li>
-          <p class="exp-role">Design Director, 2026</p>
+          <p class="exp-role" data-i18n="roleDir26">Design Director, 2026</p>
           <h3 class="exp-co">Coral Club Global, wellness e-comm</h3>
-          <p class="exp-desc">Managing 10+ design, communication and cx function. Update brand communication value, up of the funnel and check-out</p>
+          <p class="exp-desc" data-i18n="descCoral">Managing 10+ design, communication and cx function. Update brand communication value, up of the funnel and check-out</p>
         </li>
         <li>
-          <p class="exp-role">Design Director, 2020-2026</p>
-          <h3 class="exp-co">VTB SME, financial marketplace</h3>
-          <p class="exp-desc">Managing 10+ design, communication and cx function</p>
+          <p class="exp-role" data-i18n="roleDir20">Design Director, 2020-2026</p>
+          <h3 class="exp-co" data-i18n="vtbName">VTB SME, financial marketplace</h3>
+          <p class="exp-desc" data-i18n="descShort">Managing 10+ design, communication and cx function</p>
         </li>
         <li>
-          <p class="exp-role">Senior Product Designer, 2018-2020</p>
-          <h3 class="exp-co">Grow Food, foodtech e-comm</h3>
-          <p class="exp-desc">Managing 10+ design, communication and cx function</p>
+          <p class="exp-role" data-i18n="roleSenior">Senior Product Designer, 2018-2020</p>
+          <h3 class="exp-co" data-i18n="growName">Grow Food, foodtech e-comm</h3>
+          <p class="exp-desc" data-i18n="descShort">Managing 10+ design, communication and cx function</p>
         </li>
         <li>
-          <p class="exp-role">Art Director, 2016-2018</p>
+          <p class="exp-role" data-i18n="roleArt">Art Director, 2016-2018</p>
           <h3 class="exp-co">Dadaism Studio</h3>
-          <p class="exp-desc">Managing 10+ design, communication and cx function</p>
+          <p class="exp-desc" data-i18n="descShort">Managing 10+ design, communication and cx function</p>
         </li>
       </ol>
     </section>
@@ -101,8 +107,8 @@
       <!-- ВТБ СМБ: запись прототипа ФРКК в MacBook, фронтально -->
       <div class="panel panel-iso reveal">
         <div class="copy">
-          <h2>ВТБ СМБ, маркетплейс финансовых продуктов</h2>
-          <p class="lead">Building Product and Branding Design Function</p>
+          <h2 data-i18n="vtbName">VTB SME, financial marketplace</h2>
+          <p class="lead" data-i18n="tagline">Building Product and Branding Design Function</p>
         </div>
         <div class="iso" aria-hidden="false">
           <div class="iso-scene">
@@ -144,10 +150,63 @@
   <footer class="foot">
     <a href="https://t.me/al_bogdan" target="_blank" rel="noopener">Telegram</a>
     <a href="https://www.linkedin.com/in/bogdan-al/" target="_blank" rel="noopener">LinkedIn</a>
-    <span>© 2026 Bogdan Alekseev</span>
+    <span data-i18n="copy">© 2026 Bogdan Alekseev</span>
   </footer>
 
   <script>
+    var I18N = {
+      en: {
+        title: 'Bogdan Alekseev — Design Director',
+        desc: 'Design Director. Building Product and Branding Design Function.',
+        h1: 'Bogdan Alekseev<br>Design Director',
+        tagline: 'Building Product and Branding Design Function',
+        cta: 'Message on Telegram',
+        descShort: 'Managing 10+ design, communication and cx function',
+        coHead: 'New checkout is 30% more effective',
+        coLead: 'Built the order flow on one screen: address autocomplete, delivery and payment.',
+        expLabel: 'Experience',
+        roleDir26: 'Design Director, 2026',
+        descCoral: 'Managing 10+ design, communication and cx function. Update brand communication value, up of the funnel and check-out',
+        roleDir20: 'Design Director, 2020-2026',
+        vtbName: 'VTB SME, financial marketplace',
+        roleSenior: 'Senior Product Designer, 2018-2020',
+        growName: 'Grow Food, foodtech e-comm',
+        roleArt: 'Art Director, 2016-2018',
+        copy: '© 2026 Bogdan Alekseev'
+      },
+      ru: {
+        title: 'Богдан Алексеев — Директор по дизайну',
+        desc: 'Директор по дизайну. Выстраиваю функцию продуктового и брендингового дизайна.',
+        h1: 'Богдан Алексеев<br>Директор по дизайну',
+        tagline: 'Выстраиваю функцию продуктового и брендингового дизайна',
+        cta: 'Написать в Telegram',
+        descShort: 'Управляю 10+ функциями дизайна, коммуникаций и CX',
+        coHead: 'Новый чек-аут на 30% эффективнее',
+        coLead: 'Собрал оформление заказа на одном экране: адрес с автоподсказкой, доставка и оплата.',
+        expLabel: 'Опыт',
+        roleDir26: 'Директор по дизайну, 2026',
+        descCoral: 'Управляю 10+ функциями дизайна, коммуникаций и CX. Обновил ценность бренд-коммуникации, верх воронки и чек-аут',
+        roleDir20: 'Директор по дизайну, 2020-2026',
+        vtbName: 'ВТБ СМБ, маркетплейс финансовых продуктов',
+        roleSenior: 'Старший продуктовый дизайнер, 2018-2020',
+        growName: 'Grow Food, foodtech e-commerce',
+        roleArt: 'Арт-директор, 2016-2018',
+        copy: '© 2026 Богдан Алексеев'
+      }
+    };
+    function setLang(l) {
+      var d = I18N[l] || I18N.en; l = I18N[l] ? l : 'en';
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(function (e) { var v = d[e.dataset.i18n]; if (v != null) e.innerHTML = v; });
+      document.title = d.title;
+      var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', d.desc);
+      var sw = document.querySelector('.lang'); sw.dataset.active = l;
+      sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+    var q = /[?&]lang=(en|ru)/.exec(location.search), saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if ((q && q[1] === 'ru') || (!q && saved === 'ru')) setLang('ru');
     (function () {
       document.querySelectorAll('.hand-wrap').forEach(function (w) {
         var st = w.querySelector('.hand-stage');
