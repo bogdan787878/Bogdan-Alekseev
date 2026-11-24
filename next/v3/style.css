@@ -189,3 +189,7 @@ img, video { display: block; max-width: 100%; }
 }
 .tile.tile-inset { padding: 2.5%; }
 .tile.tile-inset img { object-fit: contain; }
+
+/* Coral: ряд без фиксированной высоты — пропорции картинок */
+.duo.duo-free { height: auto; }
+.duo.duo-free .tile { height: auto; aspect-ratio: var(--ar); }
