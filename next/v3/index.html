@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/next/v3/style.css?v=20261124c">
+  <link rel="stylesheet" href="/next/v3/style.css?v=20261124d">
 </head>
 <body>
   <header class="hero">
@@ -22,6 +22,28 @@
   </header>
 
   <main>
+    <section class="case" id="vtb" aria-label="ВТБ СМБ">
+      <!-- ВТБ СМБ: запись прототипа ФРКК в MacBook, изометрия -->
+      <div class="panel panel-iso reveal">
+        <div class="copy">
+          <h2>ВТБ СМБ, маркетплейс финансовых продуктов</h2>
+          <p class="lead">Building Product and Branding Design Function</p>
+        </div>
+        <div class="iso" aria-hidden="false">
+          <div class="iso-scene">
+            <div class="laptop">
+              <div class="lid">
+                <div class="lid-screen">
+                  <video muted loop playsinline preload="none" poster="/images/vtb-frkk-poster.webp" data-src="/images/vtb-frkk.webm" data-mp4="/images/vtb-frkk.mp4" aria-label="Прототип ФРКК: витрина, карточка продукта, заявка"></video>
+                </div>
+              </div>
+              <div class="deck"><i class="keys"></i><i class="pad"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="case" id="coral" aria-label="Coral Club">
       <!-- 1. Верх воронки: прототип «Друга клуба» -->
       <div class="panel reveal">
@@ -102,7 +124,7 @@
           var v = e.target;
           if (e.isIntersecting && !reduce) { src(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.2 });
       document.querySelectorAll('video[data-src]').forEach(function (v) { load.observe(v); play.observe(v); });
     })();
   </script>
