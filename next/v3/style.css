@@ -78,6 +78,11 @@ img, video { display: block; max-width: 100%; }
 .copy--stat h2 { font-size: clamp(34px, 4.2vw, 68px); margin-inline: auto; max-width: 14ch; }
 .copy--stat .lead { margin-inline: auto; }
 
+/* ── Ряд: видео + картинка одной высоты (flex-grow = пропорция кадра) ── */
+.duo { display: flex; gap: var(--gap); margin-block-start: var(--gap); }
+.tile { flex: var(--ar) 1 0%; aspect-ratio: var(--ar); min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
+.tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
+
 /* ── Сцена с телефоном ── */
 .stage {
   position: relative; background: var(--block); border-radius: var(--radius);
@@ -135,6 +140,8 @@ img, video { display: block; max-width: 100%; }
   .grid { grid-template-columns: 1fr; }
   .stage { aspect-ratio: 1 / 1.12; }
   .stage--wide { aspect-ratio: 4 / 3; }
+  .duo { flex-direction: column; }
+  .tile { flex: none; width: 100%; }
   .copy--stat { order: -1; padding-block: 36px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
