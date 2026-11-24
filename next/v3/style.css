@@ -228,3 +228,16 @@ img, video { display: block; max-width: 100%; }
 .lang button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 @media (max-width: 600px) { .lang { top: 10px; right: 10px; } }
 .panel-iso .copy .lead { max-width: 30ch; }
+
+/* ── Landa / Grow Food / Alfa: заголовок слева сверху, картинка по центру снизу ── */
+#vtb { margin-block-end: var(--gap); }
+.case.more .panel + .panel { margin-block-start: var(--gap); }
+.panel-shot { display: block; }
+.panel-shot h2 { position: absolute; z-index: 2; left: clamp(18px, 3.4vw, 52px); top: clamp(18px, 3.4vw, 52px); font-size: 40px; line-height: 40px; font-weight: 500; letter-spacing: -0.04em; }
+.panel-shot img { position: absolute; left: 50%; bottom: 0; width: min(78%, 1120px); height: auto; max-width: none; transform: translateX(-50%); }
+.panel-shot-top img { bottom: auto; top: 140px; }
+@media (max-width: 820px) {
+  .panel-shot { padding: clamp(18px, 3.4vw, 52px) 0 0; }
+  .panel-shot h2 { position: static; margin: 0 0 20px clamp(18px, 3.4vw, 52px); font-size: 32px; line-height: 32px; }
+  .panel-shot img, .panel-shot-top img { position: static; display: block; width: 92%; margin: 0 auto; transform: none; }
+}
