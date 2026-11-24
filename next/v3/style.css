@@ -71,7 +71,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ── Ряд: видео + картинка одной высоты (flex-grow = пропорция кадра) ── */
 .duo { display: flex; gap: var(--gap); margin-block-start: var(--gap); }
-.duo { height: 660px; }
+.duo { height: 579px; }
 .tile { --fg: var(--ar); flex: var(--fg) 1 0%; height: 100%; min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
 .tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -182,9 +182,9 @@ img, video { display: block; max-width: 100%; }
   .exp { grid-template-columns: 1fr; gap: 28px; }
 }
 
-/* ВТБ: ряд 660px — карточка в натуральную ширину, промо занимает остальное (cover) */
+/* ВТБ: ряд 579px — карточка в натуральную ширину, промо занимает остальное (cover) */
 @media (min-width: 821px) {
-  .duo.duo-natural .tile:first-child { flex: none; width: calc(660px * var(--ar) * 0.94); }
+  .duo.duo-natural .tile:first-child { flex: none; width: calc(579px * var(--ar) * 0.94); }
   .duo.duo-natural .tile:last-child { flex: 1 1 0; }
 }
 .tile.tile-inset { padding: 2.5%; }
