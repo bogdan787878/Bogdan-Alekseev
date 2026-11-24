@@ -122,38 +122,28 @@ img, video { display: block; max-width: 100%; }
   .js .reveal, .js .panel.reveal .iphone-wrap { opacity: 1; transform: none; transition: none; }
 }
 
-/* ── MacBook в изометрии (панель ВТБ): камера сверху, крышка ≈90° к базе, слабая перспектива ── */
+/* ── MacBook фронтально (панель ВТБ): экран 16:10 ── */
 .panel-iso { display: block; }
 .panel-iso .copy { position: relative; z-index: 3; }
 .panel-iso .copy h2 { max-width: 16ch; }
 .iso { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; }
-.iso-scene { position: absolute; inset: 0; perspective: 320cqw; perspective-origin: 50% 30%; }
-.laptop {
-  --w: 50cqw; --h: 31.25cqw; --d: 24cqw;       /* крышка 16:10, глубина базы */
-  position: absolute; left: 46%; top: 73%; width: var(--w); height: 0; transform-style: preserve-3d;
-  transform: rotateX(var(--rx, -19deg)) rotateY(var(--ry, -27deg));
-}
+.iso-scene { position: absolute; inset: 0; }
+.laptop { position: absolute; right: 4.5%; top: 50%; width: 56cqw; transform: translateY(-50%); filter: drop-shadow(0 2.4cqw 3cqw rgba(0, 0, 0, 0.18)); }
 .lid {
-  position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); transform-origin: 50% 100%;
-  transform: rotateX(3deg); background: #17181b; padding: 1cqw 1cqw 1.5cqw;
-  border-radius: 1.2cqw 1.2cqw 0.3cqw 0.3cqw;
-  box-shadow: 0 0 0 0.22cqw #b9bbc1 inset, 0 0 0 0.45cqw #d9dadf;
+  position: relative; width: 100%; padding: 0.9cqw; background: #0c0c0e; border-radius: 1.5cqw 1.5cqw 0.15cqw 0.15cqw;
+  box-shadow: 0 0 0 0.2cqw #b9bbc1 inset, 0 0 0 0.42cqw #d6d7dc;
 }
-.lid-screen { position: relative; width: 100%; height: 100%; background: #fff; overflow: hidden; border-radius: 0.4cqw; }
+.lid-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #fff; overflow: hidden; border-radius: 0.5cqw; }
 .lid-screen video { width: 100%; height: 100%; object-fit: cover; }
-.deck {
-  position: absolute; left: 0; top: 0; width: var(--w); height: var(--d); transform-origin: 50% 0; transform: rotateX(90deg);
-  background: linear-gradient(180deg, #d4d6db 0%, #e8e9ec 100%); border-radius: 0.3cqw 0.3cqw 1.8cqw 1.8cqw;
-  box-shadow: 0 0 0 0.22cqw #b4b6bc inset;
+.lid-screen .cam { position: absolute; z-index: 2; left: 50%; top: 0; transform: translateX(-50%); width: 6.4cqw; height: 1.15cqw; background: #0c0c0e; border-radius: 0 0 0.7cqw 0.7cqw; }
+.base {
+  position: relative; width: calc(100% + 5cqw); margin-left: -2.5cqw; height: 1.5cqw;
+  background: linear-gradient(180deg, #e9eaed 0%, #c9cbd0 70%, #b2b4ba 100%); border-radius: 0 0 2.4cqw 2.4cqw / 0 0 1.4cqw 1.4cqw;
+  box-shadow: 0 -0.15cqw 0 #f4f4f6 inset;
 }
-.deck .keys {
-  position: absolute; left: 5%; right: 5%; top: 7%; height: 50%; border-radius: 0.5cqw;
-  background: repeating-linear-gradient(90deg, #26272c 0 5.4%, #e1e2e6 5.4% 6.6%);
-  -webkit-mask: repeating-linear-gradient(180deg, #000 0 15%, transparent 15% 21%); mask: repeating-linear-gradient(180deg, #000 0 15%, transparent 15% 21%);
-}
-.deck .pad { position: absolute; left: 34%; width: 32%; top: 66%; height: 24%; border-radius: 0.7cqw; box-shadow: 0 0 0 0.18cqw #b4b6bc inset; background: #dcdde1; }
+.base .thumb { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 11cqw; height: 0.65cqw; background: linear-gradient(180deg, #b8babf, #d3d5d9); border-radius: 0 0 1cqw 1cqw; }
 @media (max-width: 820px) {
-  .panel-iso { aspect-ratio: 1 / 1.35; }
+  .panel-iso { aspect-ratio: 1 / 1.15; }
   .panel-iso .copy { padding-bottom: 0; }
-  .laptop { --w: 92cqw; --h: 57.5cqw; --d: 44cqw; left: 8%; top: 82%; }
+  .laptop { width: 90cqw; right: auto; left: 50%; top: auto; bottom: 7%; transform: translateX(-50%); }
 }
