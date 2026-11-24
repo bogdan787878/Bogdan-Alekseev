@@ -15,7 +15,7 @@
   --pill: #ffffff;
   --hairline: rgba(0, 0, 0, 0.07);
   --font: "Suisse Intl", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --gap: 4px;
+  --gap: 8px;
   --pad: clamp(10px, 1.4vw, 20px);
   --radius: 0;
   --max: 1600px;
