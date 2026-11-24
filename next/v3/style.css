@@ -72,7 +72,7 @@ img, video { display: block; max-width: 100%; }
 /* ── Ряд: видео + картинка одной высоты (flex-grow = пропорция кадра) ── */
 .duo { display: flex; gap: var(--gap); margin-block-start: var(--gap); }
 .duo { height: 660px; }
-.tile { flex: var(--ar) 1 0%; height: 100%; min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
+.tile { --fg: var(--ar); flex: var(--fg) 1 0%; height: 100%; min-width: 0; border-radius: var(--radius); overflow: hidden; background: var(--block); }
 .tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── iPhone ── ширина = контейнер, всё в cqw, чтобы рамка масштабировалась пропорционально */
@@ -184,8 +184,8 @@ img, video { display: block; max-width: 100%; }
 
 /* ВТБ: ряд 660px — карточка в натуральную ширину, промо занимает остальное (cover) */
 @media (min-width: 821px) {
-  .duo.duo-natural .tile:first-child { flex: none; width: calc(660px * var(--ar)); }
+  .duo.duo-natural .tile:first-child { flex: none; width: calc(660px * var(--ar) * 0.94); }
   .duo.duo-natural .tile:last-child { flex: 1 1 0; }
 }
-.tile.tile-inset { padding: 3.4%; }
+.tile.tile-inset { padding: 2.5%; }
 .tile.tile-inset img { object-fit: contain; }
