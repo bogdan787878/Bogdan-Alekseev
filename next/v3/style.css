@@ -42,7 +42,7 @@ img, video { display: block; max-width: 100%; }
 }
 .hero h1 {
   font-size: 80px; line-height: 80px; font-weight: 500; letter-spacing: -0.04em;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 52%, var(--bg)) 0%, var(--text) 85%);
+  background: radial-gradient(ellipse 75% 140% at 50% 62%, var(--text) 0%, var(--text) 22%, color-mix(in srgb, var(--text) 42%, var(--bg)) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   text-wrap: balance; padding: 0 0.08em 0.12em;
 }
