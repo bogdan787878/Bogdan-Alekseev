@@ -3,9 +3,9 @@
    Самодостаточный файл, от styles/uikit.css не зависит.
    ============================================================ */
 
-@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Suisse Intl"; src: url("/next/v3/fonts/SuisseIntl-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/fonts/SuisseIntl-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/fonts/SuisseIntl-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/fonts/SuisseIntl-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
 
 :root {
   --bg: #f3f4f6;
