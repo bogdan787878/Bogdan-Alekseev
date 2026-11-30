@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/next/v3/style.css?v=2026113002">
+  <link rel="stylesheet" href="/next/v3/style.css?v=2026113003">
 </head>
 <body>
   <div class="lang" role="group" aria-label="Language" data-active="en">
@@ -39,7 +39,7 @@
           <div class="iphone-wrap">
             <div class="iphone">
               <div class="screen">
-                <video muted loop playsinline preload="none" poster="/images/coral-friend-funnel-poster.webp?v=3" data-src="/images/coral-friend-funnel.webm?v=3" data-mp4="/images/coral-friend-funnel.mp4?v=3" aria-label="Проход по прототипу: главная и карточка товара"></video>
+                <video muted loop playsinline preload="none" poster="/images/coral-friend-funnel-poster.webp?v=3" data-src="/images/coral-friend-funnel.webm?v=3" data-mp4="/images/coral-friend-funnel.mp4?v=3" data-ru-poster="/images/coral-ru-funnel-poster.webp" data-ru-src="/images/coral-ru-funnel.webm" data-ru-mp4="/images/coral-ru-funnel.mp4" aria-label="Проход по прототипу: главная и карточка товара"></video>
                 <i class="island"></i>
                 <i class="glare"></i>
               </div>
@@ -253,6 +253,21 @@
         copy: '© 2026 Богдан Алексеев'
       }
     };
+    function swapVideos(l) {
+      var mp4 = !document.createElement('video').canPlayType('video/webm; codecs="vp9"') || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      document.querySelectorAll('video[data-ru-src]').forEach(function (v) {
+        if (!v.dataset.enSrc) { v.dataset.enSrc = v.dataset.src; v.dataset.enMp4 = v.dataset.mp4; v.dataset.enPoster = v.getAttribute('poster'); }
+        var ru = l === 'ru', src = ru ? v.dataset.ruSrc : v.dataset.enSrc;
+        if (v.dataset.src === src) return;
+        v.dataset.src = src; v.dataset.mp4 = ru ? v.dataset.ruMp4 : v.dataset.enMp4;
+        v.setAttribute('poster', ru ? v.dataset.ruPoster : v.dataset.enPoster);
+        if (v.getAttribute('src')) {
+          v.src = mp4 ? v.dataset.mp4 : v.dataset.src; v.load();
+          var r = v.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+      });
+    }
     function setLang(l) {
       var d = I18N[l] || I18N.en; l = I18N[l] ? l : 'en';
       document.documentElement.lang = l;
@@ -262,6 +277,7 @@
       var sw = document.querySelector('.lang'); sw.dataset.active = l;
       sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
       try { localStorage.setItem('lang', l); } catch (e) {}
+      swapVideos(l);
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
     var q = /[?&]lang=(en|ru)/.exec(location.search), saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
