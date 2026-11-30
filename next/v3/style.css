@@ -47,6 +47,8 @@ img, video { display: block; max-width: 100%; }
   text-wrap: balance; padding: 0 0.08em 0.12em;
 }
 .hero .sub { margin-block-start: 28px; font-size: 16px; line-height: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-block-start: 32px; }
+.hero-actions .pill { margin-block-start: 0; }
 .pill {
   display: inline-flex; align-items: center; height: 46px; padding: 0 26px; margin-block-start: 36px;
   border-radius: 999px; background: var(--pill); font-size: 14px; font-weight: 500;
@@ -254,3 +256,8 @@ img, video { display: block; max-width: 100%; }
 }
 .go:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hairline), 0 12px 24px -12px rgba(0, 0, 0, 0.3); }
 .panel .go:focus-visible { border-radius: 999px; }
+
+/* Текст в панелях с телефоном не заезжает на мокап */
+@media (min-width: 821px) {
+  .panel:has(.phone-slot) > .copy { padding-right: 0; max-width: calc(100% - 180px); }
+}
