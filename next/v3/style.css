@@ -212,7 +212,7 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ── Переключатель языка: liquid glass ── */
-.lang, .dock {
+.lang, .dock a {
   position: fixed; top: 16px; z-index: 100; padding: 4px; border-radius: 999px; isolation: isolate;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
   -webkit-backdrop-filter: blur(16px) saturate(1.9) brightness(1.04); backdrop-filter: blur(16px) saturate(1.9) brightness(1.04);
@@ -220,7 +220,7 @@ img, video { display: block; max-width: 100%; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 0, 0, 0.06), inset 0 0 14px rgba(255, 255, 255, 0.35), 0 10px 28px -10px rgba(10, 20, 40, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.07);
 }
 .lang { right: 16px; display: grid; grid-template-columns: 1fr 1fr; }
-.lang::before, .dock::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 90% at 20% -20%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%); }
+.lang::before, .dock a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 90% at 20% -20%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%); }
 .lang-thumb {
   position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.62));
@@ -238,14 +238,18 @@ img, video { display: block; max-width: 100%; }
 
 /* ── Закреплённые кнопки: появляются после первого экрана ── */
 .dock {
-  left: 16px; display: flex; gap: 4px;
+  position: fixed; top: 16px; left: 16px; z-index: 100; display: flex; gap: var(--gap);
   opacity: 0; visibility: hidden; transform: translateY(-12px);
   transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1), visibility 0s 0.45s;
 }
 .dock.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.dock a { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; padding: 6px 16px; border-radius: 999px; white-space: nowrap; transition: background-color 0.25s ease; }
-.dock a:hover { background: rgba(255, 255, 255, 0.85); }
-.dock a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+/* каждая кнопка — отдельное стекло */
+.dock a {
+  position: relative; top: auto; z-index: 0; display: inline-flex; align-items: center; height: 42px; padding: 0 20px;
+  font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; transition: transform 0.25s var(--ease);
+}
+.dock a:hover { transform: translateY(-2px); }
+.dock a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .dock-short { display: none; }
 @media (max-width: 600px) { .dock { left: 10px; } .dock-long { display: none; } .dock-short { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .dock { transition: none; transform: none; } }
