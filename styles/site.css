@@ -271,14 +271,11 @@ img, video { display: block; max-width: 100%; }
   .panel-shot img, .panel-shot-top img, .panel-shot:not(.panel-shot-top) img { position: static; display: block; width: 92%; margin: 0 auto; transform: none; }
 }
 
-/* Landa: панель по высоте экрана, интерфейс виден целиком (3207×2032 ≈ 1.578) */
+/* Landa: широкий интерфейс прижат к низу, панель по высоте содержимого (картинка 3207×1620) */
 @media (min-width: 821px) {
-  .panel.panel-shot.panel-shot-top { display: flex; flex-direction: column; align-items: center; height: auto; padding-bottom: 32px; }
+  .panel.panel-shot.panel-shot-top { display: flex; flex-direction: column; align-items: center; height: auto; }
   .panel-shot.panel-shot-top .shot-copy { position: static; align-self: flex-start; padding-bottom: 0; }
-  .panel-shot.panel-shot-top img {
-    position: static; transform: none; margin-top: 28px;
-    width: clamp(min(640px, 90%), calc((100svh - 340px) * 1.578), min(90%, 1100px));
-  }
+  .panel-shot.panel-shot-top img { position: static; transform: none; margin-top: 28px; width: min(74%, 1040px); }
 }
 
 /* ── Кнопка перехода к проекту ── */
