@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bogdan Alekseev — CV</title>
+  <meta name="description" content="Bogdan Alekseev, Head of Design. CV.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Богдан Алексеев — Head of Design. Резюме">
+  <meta property="og:description" content="Резюме: открыть, скачать PDF или переслать.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://alekseevdesign.ru/cv/">
+  <meta property="og:image" content="https://alekseevdesign.ru/cv/page-1.webp">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23111214'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles/site.css?v=2026113020">
+  <link rel="stylesheet" href="/styles/cv.css?v=1">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(99984431, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/99984431" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body class="cv">
+  <nav class="cv-bar" aria-label="CV">
+    <a class="cv-btn" href="/" aria-label="Portfolio">←<span class="cv-long" data-i18n="back">Portfolio</span></a>
+    <div class="cv-actions">
+      <a class="cv-btn" href="/cv/Bogdan_Alekseev_Head_of_Design.pdf" download><span class="cv-long" data-i18n="download">Download PDF</span><span class="cv-short" data-i18n="downloadShort">Download</span></a>
+      <div class="cv-share">
+        <button type="button" class="cv-btn cv-btn-dark" id="share" aria-haspopup="true" aria-expanded="false"><span class="cv-long" data-i18n="share">Send to a colleague</span><span class="cv-short" data-i18n="shareShort">Send</span></button>
+        <div class="cv-menu" id="menu" hidden>
+          <button type="button" id="copy" data-i18n="copy">Copy link</button>
+          <a id="tg" href="https://t.me/share/url?url=https%3A%2F%2Falekseevdesign.ru%2Fcv%2F&amp;text=" target="_blank" rel="noopener">Telegram</a>
+          <a id="mail" href="mailto:" data-i18n="mail">Email</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="sheets">
+    <figure class="sheet">
+      <img src="/cv/page-1.webp?v=1" alt="Резюме Богдана Алексеева, страница 1 из 3" width="1785" height="2526" decoding="async">
+      <a href="https://t.me/al_bogdan" target="_blank" rel="noopener" aria-label="Telegram" style="left:17.65%;top:12.03%;width:9.96%;height:1.43%"></a>
+      <a href="https://www.linkedin.com/in/bogdan-al/" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:35.67%;top:12.03%;width:20.04%;height:1.43%"></a>
+      <a href="mailto:hi.alekseev@gmail.com" aria-label="Email" style="left:57.23%;top:12.03%;width:18.66%;height:1.43%"></a>
+    </figure>
+    <figure class="sheet">
+      <img src="/cv/page-2.webp?v=1" alt="Резюме Богдана Алексеева, страница 2 из 3" width="1785" height="2526" loading="lazy" decoding="async">
+    </figure>
+    <figure class="sheet">
+      <img src="/cv/page-3.webp?v=1" alt="Резюме Богдана Алексеева, страница 3 из 3" width="1785" height="2526" loading="lazy" decoding="async">
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      var URL_CV = 'https://alekseevdesign.ru/cv/';
+      var I = {
+        en: { back: 'Portfolio', download: 'Download PDF', downloadShort: 'Download', share: 'Send to a colleague', shareShort: 'Send', copy: 'Copy link', copied: 'Link copied', mail: 'Email', subject: 'Bogdan Alekseev, Head of Design: CV' },
+        ru: { back: 'Портфолио', download: 'Скачать PDF', downloadShort: 'Скачать', share: 'Отправить коллеге', shareShort: 'Отправить', copy: 'Скопировать ссылку', copied: 'Ссылка скопирована', mail: 'Почта', subject: 'Богдан Алексеев, Head of Design: резюме' }
+      };
+      var q = /[?&]lang=(en|ru)/.exec(location.search), saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = q ? q[1] : (saved === 'ru' ? 'ru' : 'en'), t = I[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = t[e.dataset.i18n]; });
+      var btn = document.getElementById('share'), menu = document.getElementById('menu'), copy = document.getElementById('copy');
+      document.getElementById('tg').href += encodeURIComponent(t.subject);
+      document.getElementById('mail').href = 'mailto:?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(URL_CV);
+      function toggle(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (!open) copy.textContent = t.copy; }
+      btn.addEventListener('click', function () {
+        // на телефоне и планшете — системное окно «Поделиться»
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: t.subject, url: URL_CV }).catch(function () {}); return; }
+        toggle(menu.hidden);
+      });
+      copy.addEventListener('click', function () {
+        function done() { copy.textContent = t.copied; }
+        function fallback() { var a = document.createElement('textarea'); a.value = URL_CV; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) done(); else prompt(t.copy, URL_CV); } catch (e) { prompt(t.copy, URL_CV); } a.remove(); }
+        if (navigator.clipboard) navigator.clipboard.writeText(URL_CV).then(done, fallback); else fallback();
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.cv-share')) toggle(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); } });
+    })();
+  </script>
+  <script src="/js/metrika-events.js?v=2"></script>
+</body>
+</html>

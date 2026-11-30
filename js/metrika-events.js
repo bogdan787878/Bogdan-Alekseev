@@ -1,5 +1,5 @@
 (function () {
-  document.querySelectorAll('a[href*="docs.google.com"]').forEach(function (link) {
+  document.querySelectorAll('a[href*="docs.google.com"], a[href="/cv/"]').forEach(function (link) {
     link.addEventListener('click', function () {
       if (typeof ym === 'function') ym(99984431, 'reachGoal', 'cv_click');
     });
