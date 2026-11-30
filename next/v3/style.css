@@ -212,14 +212,15 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ── Переключатель языка: liquid glass ── */
-.lang {
-  position: fixed; top: 16px; right: 16px; z-index: 100; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; isolation: isolate;
+.lang, .dock {
+  position: fixed; top: 16px; z-index: 100; padding: 4px; border-radius: 999px; isolation: isolate;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
   -webkit-backdrop-filter: blur(16px) saturate(1.9) brightness(1.04); backdrop-filter: blur(16px) saturate(1.9) brightness(1.04);
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 0, 0, 0.06), inset 0 0 14px rgba(255, 255, 255, 0.35), 0 10px 28px -10px rgba(10, 20, 40, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.07);
 }
-.lang::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 90% at 20% -20%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%); }
+.lang { right: 16px; display: grid; grid-template-columns: 1fr 1fr; }
+.lang::before, .dock::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 90% at 20% -20%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%); }
 .lang-thumb {
   position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.62));
@@ -233,7 +234,21 @@ img, video { display: block; max-width: 100%; }
 }
 .lang button[aria-pressed="true"] { color: var(--text); }
 .lang button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
-@media (max-width: 600px) { .lang { top: 10px; right: 10px; } }
+@media (max-width: 600px) { .lang, .dock { top: 10px; } .lang { right: 10px; } }
+
+/* ── Закреплённые кнопки: появляются после первого экрана ── */
+.dock {
+  left: 16px; display: flex; gap: 4px;
+  opacity: 0; visibility: hidden; transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1), visibility 0s 0.45s;
+}
+.dock.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.dock a { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; padding: 6px 16px; border-radius: 999px; white-space: nowrap; transition: background-color 0.25s ease; }
+.dock a:hover { background: rgba(255, 255, 255, 0.85); }
+.dock a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.dock-short { display: none; }
+@media (max-width: 600px) { .dock { left: 10px; } .dock-long { display: none; } .dock-short { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .dock { transition: none; transform: none; } }
 .panel-iso .copy .lead { max-width: 30ch; }
 
 /* ── Landa / Grow Food / Alfa: заголовок слева сверху, картинка по центру снизу ── */
@@ -264,4 +279,18 @@ img, video { display: block; max-width: 100%; }
 /* Текст в панелях с телефоном не заезжает на мокап */
 @media (min-width: 821px) {
   .panel:has(.phone-slot) > .copy { padding-right: 0; max-width: calc(100% - 180px); }
+}
+
+/* Grow Food и Альфа: текст слева, крупная картинка справа
+   (по бокам картинки ~10% прозрачного поля, поэтому right отрицательный) */
+@media (min-width: 821px) {
+  .panel-shot.panel-shot-side .shot-copy { width: 32%; padding-right: 0; }
+  .panel-shot.panel-shot-side .shot-copy .lead { max-width: 30ch; }
+  .panel-shot.panel-shot-side img { left: auto; right: -5.4%; bottom: auto; top: 50%; width: 83%; max-width: none; transform: translateY(-50%); }
+}
+@media (min-width: 821px) {
+  .panel-shot.panel-shot-side img { width: 80%; right: -5.1%; }
+}
+@media (min-width: 821px) and (max-width: 1279px) {
+  .panel-shot.panel-shot-side img { width: 74%; right: -4.8%; }
 }

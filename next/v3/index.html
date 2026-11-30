@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/next/v3/style.css?v=2026113009">
+  <link rel="stylesheet" href="/next/v3/style.css?v=2026113013">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -31,6 +31,11 @@
     <button type="button" data-lang="en" aria-pressed="true">En</button>
     <button type="button" data-lang="ru" aria-pressed="false">Ru</button>
   </div>
+
+  <nav class="dock" aria-label="Contacts">
+    <a href="https://t.me/al_bogdan" target="_blank" rel="noopener"><span class="dock-long" data-i18n="cta">Message on Telegram</span><span class="dock-short">Telegram</span></a>
+    <a href="https://docs.google.com/document/d/1M64QInGUn-58sUq-_sHf7_MKFyUcUqwCknXwoDj5zWc/edit?usp=sharing" target="_blank" rel="noopener"><span class="dock-long" data-i18n="cv">View CV</span><span class="dock-short">CV</span></a>
+  </nav>
 
   <header class="hero">
     <h1 data-i18n="h1">Bogdan Alekseev<br>Design Director</h1>
@@ -168,23 +173,23 @@
     <section class="case more" id="more" aria-label="Landa, Grow Food, Alfa Bank">
       <div class="panel panel-shot panel-shot-top reveal">
         <div class="copy shot-copy">
-          <h2 data-i18n="landaCase">Landa AI Research –</h2>
+          <h2 data-i18n="landaCase">Landa Research&nbsp;– an AI tool for <span class="nw">UX</span> research</h2>
           <p class="lead" data-i18n="landaLead">Led product and design of an AI tool that goes through UX tests and interviews and shows where the interface fails.</p>
           <a class="go" href="/next/v3/cases/landa/" data-i18n="view">View project</a>
         </div>
         <img src="/images/landa-split3.webp" alt="Landa AI Research: анализ UX-теста" width="3207" height="2032" loading="lazy" decoding="async">
       </div>
-      <div class="panel panel-shot reveal">
+      <div class="panel panel-shot panel-shot-side reveal">
         <div class="copy shot-copy">
-          <h2 data-i18n="growCase">Grow Food –</h2>
+          <h2 data-i18n="growCase">Grow Food&nbsp;– a new <span class="nw">first-order</span> funnel</h2>
           <p class="lead" data-i18n="growLead">Owned design of the first order: meal plan, tariff, checkout and payment.</p>
           <a class="go" href="/next/v3/cases/growfood/" data-i18n="view">View project</a>
         </div>
         <img src="/images/growfood-hero.webp" alt="Grow Food: меню, подписка, оформление заказа, оплата" width="5632" height="2329" loading="lazy" decoding="async">
       </div>
-      <div class="panel panel-shot reveal">
+      <div class="panel panel-shot panel-shot-side reveal">
         <div class="copy shot-copy">
-          <h2 data-i18n="alfaCase">Alfa Bank –</h2>
+          <h2 data-i18n="alfaCase">Alfa Bank&nbsp;– new spending analytics</h2>
           <p class="lead" data-i18n="alfaLead">Owned design of spending analytics built around real tasks: compare months, find subscriptions, catch overspending early.</p>
           <a class="go" href="/next/v3/cases/alfa/" data-i18n="view">View project</a>
         </div>
@@ -227,9 +232,9 @@
         roleLanda: 'Co-founder, 2023-2025',
         landaName: 'Landa, ai qualitative research tool',
         roleArt: 'Art Director, 2016-2018',
-        landaCase: 'Landa AI Research –',
-        growCase: 'Grow Food –',
-        alfaCase: 'Alfa Bank –',
+        landaCase: 'Landa Research&nbsp;– an AI tool for <span class="nw">UX</span> research',
+        growCase: 'Grow Food&nbsp;– a new <span class="nw">first-order</span> funnel',
+        alfaCase: 'Alfa Bank&nbsp;– new spending analytics',
         view: 'View project',
         landaLead: 'Led product and design of an AI tool that goes through UX tests and interviews and shows where the interface fails.',
         growLead: 'Owned design of the first order: meal plan, tariff, checkout and payment.',
@@ -261,9 +266,9 @@
         roleLanda: 'Сооснователь, 2023-2025',
         landaName: 'Landa, AI для качественных исследований',
         roleArt: 'Арт-директор, 2016-2018',
-        landaCase: 'Landa AI Research –',
-        growCase: 'Grow Food –',
-        alfaCase: 'Альфа-Банк –',
+        landaCase: 'Landa Research&nbsp;– <span class="nw">AI-инструмент</span> для <span class="nw">UX-исследований</span>',
+        growCase: 'Grow Food&nbsp;– редизайн воронки первого заказа',
+        alfaCase: '<span class="nw">Альфа-Банк</span>&nbsp;– новая аналитика расходов',
         view: 'Смотреть проект',
         landaLead: 'Руководил продуктом и дизайном AI-инструмента, который разбирает UX-тесты и интервью и показывает, где ломается интерфейс.',
         growLead: 'Отвечал за дизайн первого заказа: рацион, тариф, оформление и оплату.',
@@ -307,6 +312,14 @@
         function fit() { st.style.setProperty('--s', w.clientWidth / 1200); }
         fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(w); else addEventListener('resize', fit);
       });
+      // кнопки контактов закрепляются вверху, когда кнопки в первом экране уехали
+      var dock = document.querySelector('.dock'), heroBtns = document.querySelector('.hero-actions');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          var e = es[es.length - 1];
+          dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+        }).observe(heroBtns);
+      } else dock.classList.add('show');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!('IntersectionObserver' in window)) {
         document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
